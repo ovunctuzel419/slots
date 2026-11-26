@@ -1,13 +1,14 @@
-import os
-
-from change_detection import ChangeDetector, ChangeDetectorAntiCorruption
+from change_detection import ChangeDetector, ChangeDetectorAntiCorruption, ChangeDetectorSequentialFrames
 from fixture.predefined_slots import DEMO, BLAZINGHOT7, MUMMY, REELS, DISCO, DRAGON, MAJESTIC, BELLS, GANGSTER, \
-    BLAZINGFRUITS, MEGAREELS, REELSDELUXE, CRYSTALTREASURE, VULCAN, ICEDFRUITS, HELLS, WORM, POSEIDON, ENERGY
+    BLAZINGFRUITS, MEGAREELS, REELSDELUXE, CRYSTALTREASURE, VULCAN, ICEDFRUITS, HELLS, WORM, POSEIDON, ENERGY, MISS, \
+    HOTSEVEN, BOOK
 from frame_extractor import FrameExtractor
 from grid_crop import GridCrop
 from icon_extractor import IconExtractor
+from labelled_corner_extractor import LabelledCornerExtractor
 from rectification import SubframeRectifier
 from subframe_finder import SubframeFinder
+from utils.paths import resource_path
 
 
 class FrameExtractorBuilder:
@@ -28,20 +29,57 @@ class FrameExtractorBuilder:
     def fruit() -> FrameExtractor:
         game = BLAZINGHOT7
         video_paths = game.get_video_filepaths()
-        subframe_finder = SubframeFinder(grid_crop=GridCrop(rows=3, cols=3, width=635, height=330, x_offset=20, y_offset=65, debug=False),
-                                         background_colors=[(0, 0, 0), (255, 0, 0)],
+        subframe_finder = SubframeFinder(grid_crop=GridCrop(rows=3, cols=3, width=590, height=350, x_offset=70, y_offset=0, debug=False),
+                                         background_colors=[(0, 0, 0), (255, 0, 0), (170, 90, 40), (90, 20, 20)],
                                          rectifier=SubframeRectifier(debug=False), debug=False)
         extractor = FrameExtractor(video_paths=video_paths,
-                                   start_frame=350,
+                                   start_frame=200,
                                    subframe_finder=subframe_finder,
-                                   change_detector=ChangeDetectorAntiCorruption(segment_ys=[75, 415, 760],
-                                                                                segment_h=80,
-                                                                                icon_rows=game.rows,
-                                                                                threshold=40,
-                                                                                divide_each_segment=False,
-                                                                                downsample_factor=0.25,
-                                                                                debug=False),
-                                   icon_extractor=IconExtractor(grid_crop=GridCrop(rows=game.rows, cols=game.cols, width=107, height=100, x_offset=55, y_offset=25, debug=False)))
+                                   change_detector=ChangeDetectorSequentialFrames(debug=False),
+                                   icon_extractor=IconExtractor(grid_crop=GridCrop(rows=game.rows, cols=game.cols, width=112, height=105, x_offset=20, y_offset=25, debug=False)))
+        return extractor
+
+    @staticmethod
+    def miss() -> FrameExtractor:
+        game = MISS
+        video_paths = game.get_video_filepaths()
+        subframe_finder = SubframeFinder(grid_crop=GridCrop(rows=3, cols=3, width=590, height=355, x_offset=70, y_offset=10, debug=False),
+                                         background_colors=[(0, 0, 0), (255, 0, 0), (170, 90, 40), (90, 20, 20)],
+                                         rectifier=SubframeRectifier(debug=False), debug=False)
+        extractor = FrameExtractor(video_paths=video_paths,
+                                   start_frame=200,
+                                   subframe_finder=subframe_finder,
+                                   change_detector=ChangeDetectorSequentialFrames(debug=False),
+                                   icon_extractor=IconExtractor(grid_crop=GridCrop(rows=game.rows, cols=game.cols, width=180, height=104, x_offset=36, y_offset=30, debug=False)))
+        return extractor
+
+    @staticmethod
+    def hot() -> FrameExtractor:
+        game = HOTSEVEN
+        video_paths = game.get_video_filepaths()
+        subframe_finder = SubframeFinder(grid_crop=GridCrop(rows=3, cols=3, width=590, height=350, x_offset=70, y_offset=0, debug=False),
+                                         background_colors=[(0, 0, 0), (255, 0, 0), (170, 90, 40), (90, 20, 20)],
+                                         rectifier=SubframeRectifier(debug=False), debug=False)
+        extractor = FrameExtractor(video_paths=video_paths,
+                                   start_frame=200,
+                                   subframe_finder=subframe_finder,
+                                   change_detector=ChangeDetectorSequentialFrames(debug=False),
+                                   icon_extractor=IconExtractor(grid_crop=GridCrop(rows=game.rows, cols=game.cols, width=104, height=110, x_offset=44, y_offset=23, debug=False)))
+        return extractor
+
+
+    @staticmethod
+    def book() -> FrameExtractor:
+        game = BOOK
+        video_paths = game.get_video_filepaths()
+        subframe_finder = SubframeFinder(grid_crop=GridCrop(rows=3, cols=3, width=590, height=350, x_offset=80, y_offset=0, debug=False),
+                                         background_colors=[(0, 0, 0), (255, 0, 0), (170, 90, 40), (90, 20, 20)],
+                                         rectifier=SubframeRectifier(debug=False), debug=False)
+        extractor = FrameExtractor(video_paths=video_paths,
+                                   start_frame=560,
+                                   subframe_finder=subframe_finder,
+                                   change_detector=ChangeDetectorSequentialFrames(debug=False),
+                                   icon_extractor=IconExtractor(grid_crop=GridCrop(rows=game.rows, cols=game.cols, width=104, height=110, x_offset=44, y_offset=20, debug=False)))
         return extractor
 
 
@@ -49,21 +87,16 @@ class FrameExtractorBuilder:
     def mummy() -> FrameExtractor:
         game = MUMMY
         video_paths = game.get_video_filepaths()
-        subframe_finder = SubframeFinder(grid_crop=GridCrop(rows=3, cols=3, width=635, height=330, x_offset=20, y_offset=65, debug=False),
-                                         background_colors=[(0, 0, 0), (255, 0, 0)],
+        subframe_finder = SubframeFinder(grid_crop=GridCrop(rows=3, cols=3, width=590, height=350, x_offset=70, y_offset=0, debug=False),
+                                         background_colors=[(160, 20, 20), (90, 20, 20)],
                                          rectifier=SubframeRectifier(debug=False), debug=False)
         extractor = FrameExtractor(video_paths=video_paths,
-                                   start_frame=400,
+                                   start_frame=525,
                                    subframe_finder=subframe_finder,
-                                   change_detector=ChangeDetectorAntiCorruption(segment_ys=[75, 415, 760],
-                                                                                segment_h=80,
-                                                                                icon_rows=game.rows,
-                                                                                threshold=40,
-                                                                                divide_each_segment=False,
-                                                                                downsample_factor=0.25,
-                                                                                debug=False),
-                                   icon_extractor=IconExtractor(grid_crop=GridCrop(rows=game.rows, cols=game.cols, width=115, height=100, x_offset=35, y_offset=25, debug=False)))
+                                   change_detector=ChangeDetectorSequentialFrames(debug=False),
+                                   icon_extractor=IconExtractor(grid_crop=GridCrop(rows=game.rows, cols=game.cols, width=104, height=110, x_offset=44, y_offset=23, debug=False)))
         return extractor
+
 
     @staticmethod
     def reels() -> FrameExtractor:
@@ -154,20 +187,14 @@ class FrameExtractorBuilder:
     def megareels() -> FrameExtractor:
         game = MEGAREELS
         video_paths = game.get_video_filepaths()
-        subframe_finder = SubframeFinder(grid_crop=GridCrop(rows=3, cols=3, width=635, height=330, x_offset=20, y_offset=65, debug=False),
-                                         background_colors=[(0, 0, 0), (255, 0, 0)],
+        subframe_finder = SubframeFinder(grid_crop=GridCrop(rows=3, cols=3, width=590, height=350, x_offset=70, y_offset=0, debug=False),
+                                         background_colors=[(0, 0, 0), (255, 0, 0), (160, 20, 20), (90, 20, 20)],
                                          rectifier=SubframeRectifier(debug=False), debug=False)
         extractor = FrameExtractor(video_paths=video_paths,
-                                   start_frame=400,
+                                   start_frame=550,
                                    subframe_finder=subframe_finder,
-                                   change_detector=ChangeDetectorAntiCorruption(segment_ys=[90, 430, 775],
-                                                                                segment_h=75,
-                                                                                icon_rows=game.rows,
-                                                                                threshold=40,
-                                                                                divide_each_segment=False,
-                                                                                downsample_factor=0.25,
-                                                                                debug=False),
-                                   icon_extractor=IconExtractor(grid_crop=GridCrop(rows=game.rows, cols=game.cols, width=175, height=96, x_offset=56, y_offset=32, debug=False)))
+                                   change_detector=ChangeDetectorSequentialFrames(debug=False),
+                                   icon_extractor=IconExtractor(grid_crop=GridCrop(rows=game.rows, cols=game.cols, width=160, height=102, x_offset=60, y_offset=35, debug=False)))
         return extractor
 
     @staticmethod
@@ -194,80 +221,56 @@ class FrameExtractorBuilder:
     def gangster() -> FrameExtractor:
         game = GANGSTER
         video_paths = game.get_video_filepaths()
-        subframe_finder = SubframeFinder(grid_crop=GridCrop(rows=3, cols=3, width=635, height=330, x_offset=20, y_offset=65, debug=False),
-                                         background_colors=[(0, 0, 0), (255, 0, 0)],
+        subframe_finder = SubframeFinder(grid_crop=GridCrop(rows=3, cols=3, width=590, height=350, x_offset=70, y_offset=0, debug=False),
+                                         background_colors=[(255, 0, 0), (160, 20, 20), (90, 20, 20)],
                                          rectifier=SubframeRectifier(debug=False), debug=False)
         extractor = FrameExtractor(video_paths=video_paths,
-                                   start_frame=1000,
+                                   start_frame=400,
                                    subframe_finder=subframe_finder,
-                                   change_detector=ChangeDetectorAntiCorruption(segment_ys=[75, 415, 760],
-                                                                                segment_h=80,
-                                                                                icon_rows=game.rows,
-                                                                                threshold=40,
-                                                                                divide_each_segment=False,
-                                                                                downsample_factor=0.25,
-                                                                                debug=False),
-                                   icon_extractor=IconExtractor(grid_crop=GridCrop(rows=game.rows, cols=game.cols, width=107, height=100, x_offset=55, y_offset=25, debug=False)))
+                                   change_detector=ChangeDetectorSequentialFrames(debug=False),
+                                   icon_extractor=IconExtractor(grid_crop=GridCrop(rows=game.rows, cols=game.cols, width=107, height=105, x_offset=30, y_offset=25, debug=False)))
         return extractor
 
     @staticmethod
     def reelsdeluxe() -> FrameExtractor:
         game = REELSDELUXE
         video_paths = game.get_video_filepaths()
-        subframe_finder = SubframeFinder(grid_crop=GridCrop(rows=3, cols=3, width=635, height=330, x_offset=20, y_offset=65, debug=False),
-                                         background_colors=[(0, 0, 0), (255, 0, 0)],
+        subframe_finder = SubframeFinder(grid_crop=GridCrop(rows=3, cols=3, width=590, height=350, x_offset=70, y_offset=0, debug=False),
+                                         background_colors=[(0, 0, 0), (255, 0, 0), (160, 20, 20), (90, 20, 20)],
                                          rectifier=SubframeRectifier(debug=False), debug=False)
         extractor = FrameExtractor(video_paths=video_paths,
-                                   start_frame=400,
+                                   start_frame=300,
                                    subframe_finder=subframe_finder,
-                                   change_detector=ChangeDetectorAntiCorruption(segment_ys=[75, 415, 760],
-                                                                                segment_h=80,
-                                                                                icon_rows=game.rows,
-                                                                                threshold=40,
-                                                                                divide_each_segment=False,
-                                                                                downsample_factor=0.25,
-                                                                                debug=False),
-                                   icon_extractor=IconExtractor(grid_crop=GridCrop(rows=game.rows, cols=game.cols, width=107, height=100, x_offset=55, y_offset=25, debug=False)))
+                                   change_detector=ChangeDetectorSequentialFrames(debug=False),
+                                   icon_extractor=IconExtractor(grid_crop=GridCrop(rows=game.rows, cols=game.cols, width=102, height=110, x_offset=46, y_offset=25, debug=False)))
         return extractor
 
     @staticmethod
     def crystaltreasure() -> FrameExtractor:
         game = CRYSTALTREASURE
         video_paths = game.get_video_filepaths()
-        subframe_finder = SubframeFinder(grid_crop=GridCrop(rows=3, cols=3, width=635, height=330, x_offset=20, y_offset=65, debug=False),
-                                         background_colors=[(0, 0, 0), (255, 0, 0)],
+        subframe_finder = SubframeFinder(grid_crop=GridCrop(rows=3, cols=3, width=590, height=350, x_offset=70, y_offset=0, debug=False),
+                                         background_colors=[(0, 0, 0), (255, 0, 0), (160, 20, 20), (90, 20, 20)],
                                          rectifier=SubframeRectifier(debug=False), debug=False)
         extractor = FrameExtractor(video_paths=video_paths,
-                                   start_frame=400,
+                                   start_frame=300,
                                    subframe_finder=subframe_finder,
-                                   change_detector=ChangeDetectorAntiCorruption(segment_ys=[75, 415, 760],
-                                                                                segment_h=80,
-                                                                                icon_rows=game.rows,
-                                                                                threshold=40,
-                                                                                divide_each_segment=False,
-                                                                                downsample_factor=0.25,
-                                                                                debug=False),
-                                   icon_extractor=IconExtractor(grid_crop=GridCrop(rows=game.rows, cols=game.cols, width=107, height=100, x_offset=55, y_offset=25, debug=False)))
+                                   change_detector=ChangeDetectorSequentialFrames(debug=False),
+                                   icon_extractor=IconExtractor(grid_crop=GridCrop(rows=game.rows, cols=game.cols, width=102, height=110, x_offset=46, y_offset=25, debug=False)))
         return extractor
 
     @staticmethod
     def blazingfruits() -> FrameExtractor:
         game = BLAZINGFRUITS
         video_paths = game.get_video_filepaths()
-        subframe_finder = SubframeFinder(grid_crop=GridCrop(rows=3, cols=3, width=635, height=330, x_offset=20, y_offset=65, debug=False),
-                                         background_colors=[(0, 0, 0), (255, 0, 0)],
+        subframe_finder = SubframeFinder(grid_crop=GridCrop(rows=3, cols=3, width=590, height=350, x_offset=70, y_offset=0, debug=False),
+                                         background_colors=[(0, 0, 0), (255, 0, 0), (160, 20, 20), (90, 20, 20)],
                                          rectifier=SubframeRectifier(debug=False), debug=False)
         extractor = FrameExtractor(video_paths=video_paths,
-                                   start_frame=400,
+                                   start_frame=200,
                                    subframe_finder=subframe_finder,
-                                   change_detector=ChangeDetectorAntiCorruption(segment_ys=[75, 415, 760],
-                                                                                segment_h=80,
-                                                                                icon_rows=game.rows,
-                                                                                threshold=40,
-                                                                                divide_each_segment=False,
-                                                                                downsample_factor=0.25,
-                                                                                debug=False),
-                                   icon_extractor=IconExtractor(grid_crop=GridCrop(rows=game.rows, cols=game.cols, width=107, height=100, x_offset=55, y_offset=25, debug=False)))
+                                   change_detector=ChangeDetectorSequentialFrames(debug=False),
+                                   icon_extractor=IconExtractor(grid_crop=GridCrop(rows=game.rows, cols=game.cols, width=107, height=105, x_offset=30, y_offset=25, debug=False)))
         return extractor
 
     @staticmethod
@@ -315,22 +318,14 @@ class FrameExtractorBuilder:
     def worm() -> FrameExtractor:
         game = WORM
         video_paths = game.get_video_filepaths()
-        subframe_finder = SubframeFinder(grid_crop=GridCrop(rows=3, cols=3, width=635, height=330, x_offset=20, y_offset=65, debug=False),
-                                         hue_tolerance=5,
-                                         saturation_tolerance=50,
-                                         background_colors=[(0, 0, 0), (150, 40, 0)],
-                                         rectifier=SubframeRectifier(debug=False), debug=False)
-        extractor = FrameExtractor(video_paths=video_paths,
-                                   start_frame=420,
+        corners_path = resource_path('assets/rectification/worm_corners.json')
+        subframe_finder = SubframeFinder(grid_crop=GridCrop(rows=3, cols=3, width=590, height=350, x_offset=70, y_offset=0, debug=False),
+                                         labelled_corner_extractor=LabelledCornerExtractor(corners_path))
+        extractor = FrameExtractor(video_paths=video_paths[-1],
+                                   start_frame=131035,
                                    subframe_finder=subframe_finder,
-                                   change_detector=ChangeDetectorAntiCorruption(segment_ys=[75, 415, 760],
-                                                                                segment_h=80,
-                                                                                icon_rows=game.rows,
-                                                                                threshold=40,
-                                                                                divide_each_segment=False,
-                                                                                downsample_factor=0.25,
-                                                                                debug=False),
-                                   icon_extractor=IconExtractor(grid_crop=GridCrop(rows=game.rows, cols=game.cols, width=107, height=100, x_offset=55, y_offset=25, debug=False)))
+                                   change_detector=ChangeDetectorSequentialFrames(debug=False, downsample_factor=0.5),
+                                   icon_extractor=IconExtractor(grid_crop=GridCrop(rows=game.rows, cols=game.cols, width=114, height=110, x_offset=5, y_offset=12, debug=False)))
         return extractor
 
 
@@ -338,20 +333,14 @@ class FrameExtractorBuilder:
     def hells() -> FrameExtractor:
         game = HELLS
         video_paths = game.get_video_filepaths()
-        subframe_finder = SubframeFinder(grid_crop=GridCrop(rows=3, cols=3, width=635, height=333, x_offset=20, y_offset=65, debug=False),
-                                         background_colors=[(0, 0, 0), (255, 0, 0)],
+        subframe_finder = SubframeFinder(grid_crop=GridCrop(rows=3, cols=3, width=590, height=350, x_offset=70, y_offset=0, debug=False),
+                                         background_colors=[(0, 0, 0), (255, 0, 0), (170, 90, 40), (90, 20, 20)],
                                          rectifier=SubframeRectifier(debug=False), debug=False)
         extractor = FrameExtractor(video_paths=video_paths,
-                                   start_frame=420,
+                                   start_frame=200,
                                    subframe_finder=subframe_finder,
-                                   change_detector=ChangeDetectorAntiCorruption(segment_ys=[75, 415, 760],
-                                                                                segment_h=80,
-                                                                                icon_rows=game.rows,
-                                                                                threshold=40,
-                                                                                divide_each_segment=False,
-                                                                                downsample_factor=0.25,
-                                                                                debug=False),
-                                   icon_extractor=IconExtractor(grid_crop=GridCrop(rows=game.rows, cols=game.cols, width=107, height=100, x_offset=55, y_offset=25, debug=False)))
+                                   change_detector=ChangeDetectorSequentialFrames(debug=False),
+                                   icon_extractor=IconExtractor(grid_crop=GridCrop(rows=game.rows, cols=game.cols, width=112, height=105, x_offset=20, y_offset=25, debug=False)))
         return extractor
 
 
@@ -417,4 +406,7 @@ extractor_map = {
     HELLS.name: FrameExtractorBuilder.hells(),
     POSEIDON.name: FrameExtractorBuilder.poseidon(),
     ENERGY.name: FrameExtractorBuilder.energy(),
+    MISS.name: FrameExtractorBuilder.miss(),
+    HOTSEVEN.name: FrameExtractorBuilder.hot(),
+    BOOK.name: FrameExtractorBuilder.book(),
 }

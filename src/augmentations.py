@@ -6,7 +6,7 @@ import cv2
 import numpy as np
 
 from fixture.predefined_slots import MUMMY, REELS, DRAGON, MAJESTIC, BELLS, GANGSTER, BLAZINGFRUITS, MEGAREELS, DISCO, \
-    REELSDELUXE, CRYSTALTREASURE, VULCAN, ICEDFRUITS, BLAZINGHOT7, HELLS, WORM, POSEIDON
+    REELSDELUXE, CRYSTALTREASURE, VULCAN, ICEDFRUITS, BLAZINGHOT7, HELLS, WORM, POSEIDON, MISS, HOTSEVEN, BOOK
 from utils.custom_types import BGRImageArray
 
 
@@ -61,6 +61,8 @@ def augment_dataset(dataset_path: str, iters: int = 1):
 
     for class_name in os.listdir(augmented_dataset_path):
         class_dir = os.path.join(augmented_dataset_path, class_name)
+        if not os.path.isdir(class_dir):
+            continue
 
         max_sample_index = max(int(file_name.split('.')[0]) for file_name in os.listdir(class_dir))
         new_index = max_sample_index + 1
@@ -94,4 +96,4 @@ def augment_dataset(dataset_path: str, iters: int = 1):
 #         cv2.waitKey()
 
 if __name__ == '__main__':
-    augment_dataset(POSEIDON.dataset_folder_path.replace('_augmented', ''), 9)
+    augment_dataset(BOOK.dataset_folder_path.replace('_augmented', ''), 9)

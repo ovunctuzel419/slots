@@ -5,6 +5,7 @@ from attrs import define
 
 from utils.paths import resource_path
 
+_GDRIVE_FOLDER_PREFIX = "G:/.shortcut-targets-by-id/1jrjetjUqZF6vo6U6mDukzy8Q62Idgxve/New games TACTIC/"
 
 @define
 class SlotsGame:
@@ -19,7 +20,8 @@ class SlotsGame:
     def get_video_filepaths(self) -> Union[List[str], str]:
         if os.path.isdir(self.video_folder_path):
             video_files = os.listdir(self.video_folder_path)
-            return [os.path.join(self.video_folder_path, video_file) for video_file in sorted(video_files)]
+            return [os.path.join(self.video_folder_path, video_file)
+                    for video_file in sorted(video_files, key=str.casefold)]
         else:
             return self.video_folder_path
 
@@ -35,7 +37,7 @@ DEMO = SlotsGame(name='DEMO',
                  cols=5)
 
 BLAZINGHOT7 = SlotsGame(name='BLAZINGHOT7',
-                        video_folder_path='../videos/BlazingHot7.mp4',
+                        video_folder_path=_GDRIVE_FOLDER_PREFIX + 'BlazingHot7',
                         dataset_folder_path=resource_path('dataset/BlazingHot7.mp4'),
                         model_path=resource_path('models/BlazingHot7.pth'),
                         rows=3,
@@ -43,7 +45,7 @@ BLAZINGHOT7 = SlotsGame(name='BLAZINGHOT7',
                         bets=[20, 25, 40, 60, 100, 200])
 
 MUMMY = SlotsGame(name='MUMMY',
-                  video_folder_path='../videos/Mummy.mp4',
+                  video_folder_path=_GDRIVE_FOLDER_PREFIX + 'Mummy',
                   dataset_folder_path=resource_path('dataset/mummy.mp4'),
                   model_path=resource_path('models/Mummy.pth'),
                   rows=3,
@@ -78,7 +80,7 @@ MAJESTIC = SlotsGame(name='MAJESTIC',
                      cols=3)
 
 MEGAREELS = SlotsGame(name='MEGAREELS',
-                      video_folder_path='../videos/Megareels.mp4',
+                      video_folder_path=_GDRIVE_FOLDER_PREFIX + 'Megareels',
                       dataset_folder_path=resource_path('dataset/MegareelsNew.mp4'),
                       model_path=resource_path('models/Megareels.pth'),
                       rows=3,
@@ -92,28 +94,28 @@ BELLS = SlotsGame(name='BELLS',
                   cols=5)
 
 GANGSTER = SlotsGame(name='GANGSTER',
-                     video_folder_path='../videos/Gangster.mp4',
+                     video_folder_path=_GDRIVE_FOLDER_PREFIX + 'Gangster',
                      dataset_folder_path=resource_path('dataset/Gangster HD.mp4'),
                      model_path=resource_path('models/Gangster.pth'),
                      rows=3,
                      cols=5)
 
 BLAZINGFRUITS = SlotsGame(name='BLAZINGFRUITS',
-                          video_folder_path='../videos/BlazingFruits.mp4',
-                          dataset_folder_path=resource_path('dataset/BlazingFruits.mp4'),
+                          video_folder_path=_GDRIVE_FOLDER_PREFIX + 'BlazingFruits',
+                          dataset_folder_path=resource_path('dataset/BF'),
                           model_path=resource_path('models/BlazingFruits.pth'),
                           rows=3,
                           cols=5)
 
 CRYSTALTREASURE = SlotsGame(name='CRYSTALTREASURE',
-                            video_folder_path='../videos/CrystalTreasure.mp4',
+                            video_folder_path=_GDRIVE_FOLDER_PREFIX + 'CrystalTreasure',
                             dataset_folder_path=resource_path('dataset/crystaltreasure.mp4'),
                             model_path=resource_path('models/crystaltreasure.pth'),
                             rows=3,
                             cols=5)
 
 REELSDELUXE = SlotsGame(name='REELSDELUXE',
-                        video_folder_path='../videos/CrystalReelsDeluxe.mp4',
+                        video_folder_path=_GDRIVE_FOLDER_PREFIX + 'CrystalReelsDeluxe',
                         dataset_folder_path=resource_path('dataset/CrystalReelsDeluxe.mp4'),
                         model_path=resource_path('models/CrystalReelsDeluxe.pth'),
                         rows=3,
@@ -134,19 +136,41 @@ ICEDFRUITS = SlotsGame(name='ICEDFRUITS',
                        rows=3,
                        cols=5)
 
+MISS = SlotsGame(name='MISS',
+                 video_folder_path=_GDRIVE_FOLDER_PREFIX + 'Miss',
+                 dataset_folder_path=resource_path('dataset/Miss'),
+                 model_path=resource_path('models/Miss.pth'),
+                 rows=3,
+                 cols=3)
+
+HOTSEVEN = SlotsGame(name='HOTSEVEN',
+                     video_folder_path=_GDRIVE_FOLDER_PREFIX + 'Hot',
+                     dataset_folder_path=resource_path('dataset/Hot'),
+                     model_path=resource_path('models/Hot.pth'),
+                     rows=3,
+                     cols=5,
+                     bets=[20, 25, 40, 60, 100, 200])
+
 WORM = SlotsGame(name='WORM',
-                 video_folder_path='../videos/Worm.mp4',
+                 video_folder_path=_GDRIVE_FOLDER_PREFIX + 'Worm',
                  dataset_folder_path=resource_path('dataset/Worm.mp4'),
                  model_path=resource_path('models/Worm.pth'),
                  rows=3,
                  cols=5)
 
 HELLS = SlotsGame(name='HELLS',
-                   video_folder_path='../videos/Hells.mp4',
+                   video_folder_path=_GDRIVE_FOLDER_PREFIX + 'Hells',
                    dataset_folder_path=resource_path('dataset/Hells.mp4'),
                    model_path=resource_path('models/Hells.pth'),
                    rows=3,
                    cols=5)
+
+BOOK = SlotsGame(name='BOOK',
+                 video_folder_path=_GDRIVE_FOLDER_PREFIX + 'Book',
+                 dataset_folder_path=resource_path('dataset/Book'),
+                 model_path=resource_path('models/Book.pth'),
+                 rows=3,
+                 cols=5)
 
 POSEIDON = SlotsGame(name='POSEIDON',
                      video_folder_path='../videos/Poseidon.mp4',
@@ -173,15 +197,18 @@ available_games = [
     CRYSTALTREASURE,
     # REELS,
     REELSDELUXE,
-    ICEDFRUITS,
+    # ICEDFRUITS,
     GANGSTER,
     # VULCAN,
     # DISCO,
     # DRAGON
     WORM,
     HELLS,
-    POSEIDON,
-    ENERGY
+    # POSEIDON,
+    # ENERGY,
+    MISS,
+    HOTSEVEN,
+    BOOK
 ]
 
 

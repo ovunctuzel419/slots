@@ -4,7 +4,7 @@ from app.ruleset import Ruleset, MatchLeftRule, ScatterRule, AllSameRule, \
     MatchAnyWithPostScoringColumnReplaceRule, MatchLeftWithBlockBonus, ScatterRuleWithBlockBonus, \
     MatchLeftWithWildBonusRule, ExistsInAnyReelRule
 from fixture.predefined_slots import BLAZINGFRUITS, MEGAREELS, BELLS, MUMMY, MAJESTIC, BLAZINGHOT7, CRYSTALTREASURE, \
-    REELSDELUXE, ICEDFRUITS, REELS, GANGSTER, DRAGON, VULCAN, DISCO, ENERGY, HELLS, POSEIDON, WORM
+    REELSDELUXE, ICEDFRUITS, REELS, GANGSTER, DRAGON, VULCAN, DISCO, ENERGY, HELLS, POSEIDON, WORM, MISS, HOTSEVEN, BOOK
 
 predefined_rulesets = {}  # noqa
 
@@ -79,6 +79,36 @@ predefined_rulesets[MEGAREELS.name] = Ruleset(
         MatchLeftRule(symbol_index=6, payout=40, num_matches=3),
         # Seven
         MatchLeftRule(symbol_index=7, payout=150, num_matches=3)
+    ]
+)
+
+predefined_rulesets[MISS.name] = Ruleset(
+    free_game_bonus_symbol=8,
+    free_game_bonus_per_symbol=20,
+    lines=[[0, 0, 0],
+           [1, 1, 1],
+           [2, 2, 2],
+           [0, 1, 2],
+           [2, 1, 0]],
+    rules=[
+        # Cherry
+        MatchLeftRule(symbol_index=0, payout=8, num_matches=3, wild_symbol=8),
+        # Lemon
+        MatchLeftRule(symbol_index=1, payout=8, num_matches=3, wild_symbol=8),
+        # Watermelon
+        MatchLeftRule(symbol_index=2, payout=16, num_matches=3, wild_symbol=8),
+        # Orange
+        MatchLeftRule(symbol_index=3, payout=8, num_matches=3, wild_symbol=8),
+        # Grape
+        MatchLeftRule(symbol_index=4, payout=16, num_matches=3, wild_symbol=8),
+        # Bells
+        MatchLeftRule(symbol_index=5, payout=30, num_matches=3, wild_symbol=8),
+        # Bonus
+        MatchLeftRule(symbol_index=6, payout=12, free_games_bonus=5, num_matches=3, wild_symbol=8),
+        # Sevens
+        MatchLeftRule(symbol_index=7, payout=30, num_matches=3, wild_symbol=8),
+        # Joker
+        MatchLeftRule(symbol_index=8, payout=150, num_matches=3),
     ]
 )
 
@@ -272,6 +302,106 @@ predefined_rulesets[MUMMY.name] = Ruleset(
     ]
 )
 
+predefined_rulesets[BOOK.name] = Ruleset(
+    lines=[[1, 1, 1, 1, 1],
+           [0, 0, 0, 0, 0],
+           [2, 2, 2, 2, 2],
+           [0, 1, 2, 1, 0],
+           [2, 1, 0, 1, 2],
+           [0, 1, 0, 1, 0],
+           [1, 0, 1, 0, 1],
+           [1, 2, 1, 2, 1],
+           [2, 1, 2, 1, 2],
+           [1, 1, 0, 1, 1],
+           ],
+    rules=[
+        # 10
+        MatchLeftRule(symbol_index=0, payout=1, num_matches=3, wild_symbol=8),
+        MatchLeftRule(symbol_index=0, payout=2, num_matches=4, wild_symbol=8),
+        MatchLeftRule(symbol_index=0, payout=8, num_matches=5, wild_symbol=8),
+        # J
+        MatchLeftRule(symbol_index=1, payout=1, num_matches=3, wild_symbol=8),
+        MatchLeftRule(symbol_index=1, payout=2, num_matches=4, wild_symbol=8),
+        MatchLeftRule(symbol_index=1, payout=8, num_matches=5, wild_symbol=8),
+        # Q
+        MatchLeftRule(symbol_index=2, payout=1, num_matches=3, wild_symbol=8),
+        MatchLeftRule(symbol_index=2, payout=2, num_matches=4, wild_symbol=8),
+        MatchLeftRule(symbol_index=2, payout=8, num_matches=5, wild_symbol=8),
+        # K
+        MatchLeftRule(symbol_index=3, payout=1, num_matches=3, wild_symbol=8),
+        MatchLeftRule(symbol_index=3, payout=3, num_matches=4, wild_symbol=8),
+        MatchLeftRule(symbol_index=3, payout=12, num_matches=5, wild_symbol=8),
+        # A
+        MatchLeftRule(symbol_index=4, payout=1, num_matches=3, wild_symbol=8),
+        MatchLeftRule(symbol_index=4, payout=3, num_matches=4, wild_symbol=8),
+        MatchLeftRule(symbol_index=4, payout=12, num_matches=5, wild_symbol=8),
+        # Scarab
+        MatchLeftRule(symbol_index=5, payout=1, num_matches=2, wild_symbol=8),
+        MatchLeftRule(symbol_index=5, payout=3, num_matches=3, wild_symbol=8),
+        MatchLeftRule(symbol_index=5, payout=10, num_matches=4, wild_symbol=8),
+        MatchLeftRule(symbol_index=5, payout=75, num_matches=5, wild_symbol=8),
+        # Sphinx
+        MatchLeftRule(symbol_index=6, payout=1, num_matches=2, wild_symbol=8),
+        MatchLeftRule(symbol_index=6, payout=3, num_matches=3, wild_symbol=8),
+        MatchLeftRule(symbol_index=6, payout=10, num_matches=4, wild_symbol=8),
+        MatchLeftRule(symbol_index=6, payout=75, num_matches=5, wild_symbol=8),
+        # Mask
+        MatchLeftRule(symbol_index=7, payout=1, num_matches=2, wild_symbol=8),
+        MatchLeftRule(symbol_index=7, payout=3, num_matches=3, wild_symbol=8),
+        MatchLeftRule(symbol_index=7, payout=15, num_matches=4, wild_symbol=8),
+        MatchLeftRule(symbol_index=7, payout=150, num_matches=5, wild_symbol=8),
+        # Woman
+        MatchLeftRule(symbol_index=9, payout=1, num_matches=2, wild_symbol=8),
+        MatchLeftRule(symbol_index=9, payout=10, num_matches=3, wild_symbol=8),
+        MatchLeftRule(symbol_index=9, payout=100, num_matches=4, wild_symbol=8),
+        MatchLeftRule(symbol_index=9, payout=500, num_matches=5, wild_symbol=8),
+        # Book Scattergame - 10 free spins
+        ScatterRule(symbol_index=8, payout=2, free_games_bonus=10, num_matches=3),
+        ScatterRule(symbol_index=8, payout=20, free_games_bonus=10, num_matches=4),
+        ScatterRule(symbol_index=8, payout=200, free_games_bonus=10, num_matches=5),
+        # Golden10
+        MatchAnyWithPostScoringColumnReplaceRule(symbol_index=10, payout=1, num_matches=3, wild_symbol=-1),
+        MatchAnyWithPostScoringColumnReplaceRule(symbol_index=10, payout=2, num_matches=4, wild_symbol=-1),
+        MatchAnyWithPostScoringColumnReplaceRule(symbol_index=10, payout=8, num_matches=5, wild_symbol=-1),
+        # GoldenJ
+        MatchAnyWithPostScoringColumnReplaceRule(symbol_index=11, payout=1, num_matches=3, wild_symbol=-1),
+        MatchAnyWithPostScoringColumnReplaceRule(symbol_index=11, payout=2, num_matches=4, wild_symbol=-1),
+        MatchAnyWithPostScoringColumnReplaceRule(symbol_index=11, payout=8, num_matches=5, wild_symbol=-1),
+        # GoldenQ
+        MatchAnyWithPostScoringColumnReplaceRule(symbol_index=12, payout=1, num_matches=3, wild_symbol=-1),
+        MatchAnyWithPostScoringColumnReplaceRule(symbol_index=12, payout=2, num_matches=4, wild_symbol=-1),
+        MatchAnyWithPostScoringColumnReplaceRule(symbol_index=12, payout=8, num_matches=5, wild_symbol=-1),
+        # GoldenK
+        MatchAnyWithPostScoringColumnReplaceRule(symbol_index=13, payout=1, num_matches=3, wild_symbol=-1),
+        MatchAnyWithPostScoringColumnReplaceRule(symbol_index=13, payout=3, num_matches=4, wild_symbol=-1),
+        MatchAnyWithPostScoringColumnReplaceRule(symbol_index=13, payout=12, num_matches=5, wild_symbol=-1),
+        # GoldenA
+        MatchAnyWithPostScoringColumnReplaceRule(symbol_index=14, payout=1, num_matches=3, wild_symbol=-1),
+        MatchAnyWithPostScoringColumnReplaceRule(symbol_index=14, payout=3, num_matches=4, wild_symbol=-1),
+        MatchAnyWithPostScoringColumnReplaceRule(symbol_index=14, payout=12, num_matches=5, wild_symbol=-1),
+        # GoldenScarab
+        MatchAnyWithPostScoringColumnReplaceRule(symbol_index=15, payout=1, num_matches=2, wild_symbol=-1),
+        MatchAnyWithPostScoringColumnReplaceRule(symbol_index=15, payout=3, num_matches=3, wild_symbol=-1),
+        MatchAnyWithPostScoringColumnReplaceRule(symbol_index=15, payout=10, num_matches=4, wild_symbol=-1),
+        MatchAnyWithPostScoringColumnReplaceRule(symbol_index=15, payout=75, num_matches=5, wild_symbol=-1),
+        # GoldenSphinx
+        MatchAnyWithPostScoringColumnReplaceRule(symbol_index=16, payout=1, num_matches=2, wild_symbol=-1),
+        MatchAnyWithPostScoringColumnReplaceRule(symbol_index=16, payout=3, num_matches=3, wild_symbol=-1),
+        MatchAnyWithPostScoringColumnReplaceRule(symbol_index=16, payout=10, num_matches=4, wild_symbol=-1),
+        MatchAnyWithPostScoringColumnReplaceRule(symbol_index=16, payout=75, num_matches=5, wild_symbol=-1),
+        # GoldenMask
+        MatchAnyWithPostScoringColumnReplaceRule(symbol_index=17, payout=1, num_matches=2, wild_symbol=-1),
+        MatchAnyWithPostScoringColumnReplaceRule(symbol_index=17, payout=3, num_matches=3, wild_symbol=-1),
+        MatchAnyWithPostScoringColumnReplaceRule(symbol_index=17, payout=15, num_matches=4, wild_symbol=-1),
+        MatchAnyWithPostScoringColumnReplaceRule(symbol_index=17, payout=150, num_matches=5, wild_symbol=-1),
+        # GoldenWoman
+        MatchAnyWithPostScoringColumnReplaceRule(symbol_index=18, payout=1, num_matches=2, wild_symbol=-1),
+        MatchAnyWithPostScoringColumnReplaceRule(symbol_index=18, payout=10, num_matches=3, wild_symbol=-1),
+        MatchAnyWithPostScoringColumnReplaceRule(symbol_index=18, payout=100, num_matches=4, wild_symbol=-1),
+        MatchAnyWithPostScoringColumnReplaceRule(symbol_index=18, payout=500, num_matches=5, wild_symbol=-1),
+    ]
+)
+
 predefined_rulesets[MAJESTIC.name] = Ruleset(
     lines=[[1, 1, 1],
            [0, 0, 0,],
@@ -362,6 +492,7 @@ predefined_rulesets[BLAZINGHOT7.name] = Ruleset(  # Blazing Hot7
     ]
 )
 
+predefined_rulesets[HOTSEVEN.name] = predefined_rulesets[BLAZINGHOT7.name]  # Hot Seven is just a copy of Blazing Hot 7
 
 predefined_rulesets[CRYSTALTREASURE.name] = Ruleset(
     lines=[[1, 1, 1, 1, 1],

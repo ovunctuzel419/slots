@@ -1,5 +1,5 @@
 from fixture.predefined_slots import BLAZINGHOT7, MUMMY, REELS, DISCO, DRAGON, MAJESTIC, BELLS, GANGSTER, BLAZINGFRUITS, \
-    MEGAREELS, REELSDELUXE, CRYSTALTREASURE, VULCAN, ICEDFRUITS, HELLS, WORM, POSEIDON, ENERGY
+    MEGAREELS, REELSDELUXE, CRYSTALTREASURE, VULCAN, ICEDFRUITS, HELLS, WORM, POSEIDON, ENERGY, MISS, HOTSEVEN, BOOK
 
 predefined_classes = {}
 predefined_classes[BLAZINGHOT7.name] = {0: 'cherry',
@@ -231,3 +231,42 @@ predefined_classes[ENERGY.name] = {0: 'Cherry',
                                    5: 'Grape',
                                    6: 'Pear',
                                    7: 'Energy'}
+
+predefined_classes[MISS.name] = {0: 'Cherry',
+                                 1: 'Lemon',
+                                 2: 'Watermelon',
+                                 3: 'Orange',
+                                 4: 'Grape',
+                                 5: 'Bells',
+                                 6: 'Bonus',
+                                 7: 'Sevens',
+                                 8: 'Joker'}
+
+predefined_classes[HOTSEVEN.name] = {0: 'Cherry',
+                                     1: 'Grape',
+                                     2: 'Watermelon',
+                                     3: 'Lemon',
+                                     4: 'Orange',
+                                     5: 'Plum',
+                                     6: 'Star',
+                                     7: 'Seven'}
+
+predefined_classes[BOOK.name] = {0: '10',
+                                 1: 'J',
+                                 2: 'Q',
+                                 3: 'K',
+                                 4: 'A',
+                                 5: 'Scarab',
+                                 6: 'Sphinx',
+                                 7: 'Mask',
+                                 8: 'Book',
+                                 9: 'Woman',
+                                 10: 'Golden10',
+                                 11: 'GoldenJ',
+                                 12: 'GoldenQ',
+                                 13: 'GoldenK',
+                                 14: 'GoldenA',
+                                 15: 'GoldenScarab',
+                                 16: 'GoldenSphinx',
+                                 17: 'GoldenMask',
+                                 18: 'GoldenWoman'}

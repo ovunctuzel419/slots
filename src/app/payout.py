@@ -87,6 +87,8 @@ class PayoutEstimator:
             # 3. Get raw reward
             reward = self.ruleset.calculate_payout(icon_set_i)
             # 4. Apply multipliers
+            if is_free_game:
+                reward.payout *= self.ruleset.free_game_payout_multiplier
             if total.multiplier_2x > 0:
                 reward.payout *= 2
                 total.multiplier_2x = max(0, total.multiplier_2x - 1)
@@ -94,11 +96,15 @@ class PayoutEstimator:
                 reward.payout *= 3
                 total.multiplier_3x = max(0, total.multiplier_3x - 1)
 
+            if is_free_game and self.ruleset.free_game_bonus_symbol >= 0:
+                symbol_count = np.count_nonzero(icon_set_i == self.ruleset.free_game_bonus_symbol)
+                reward.payout += self.ruleset.free_game_bonus_per_symbol * symbol_count
+
             # 4.5 Scatter Double Bonus
-            # If this was a free game (or gives free games), keep track of rewards obtained during free games
+            # Track bonus rewards; doubling applies only during an active free spin.
             if is_free_game or reward.free_games > 0:
                 self._free_games_running_total += reward.payout
-                if reward.scatter_doubler:
+                if is_free_game and reward.scatter_doubler:
                     total += PayoutEstimate(payout=self._free_games_running_total)
                     self._free_games_running_total *= 2
 

@@ -4,7 +4,6 @@ from typing import List, Tuple, Dict
 import attrs
 import numpy as np
 from attrs import define
-from torch.distributed.nn import scatter
 
 from utils.custom_types import IconSet
 
@@ -329,6 +328,9 @@ class ScatterRuleWithBlockBonus(ScatterRule):
 class Ruleset:
     lines: List[Line]
     rules: List[Rule]
+    free_game_payout_multiplier: int = 1
+    free_game_bonus_symbol: int = -1
+    free_game_bonus_per_symbol: int = 0
 
     def calculate_payout(self, icon_set: IconSet) -> PayoutEstimate:
         if np.all(icon_set == -1):
